@@ -45,9 +45,9 @@ int	ft_printf(const char *s, ...)
 			s++;
 			if (*s)
 				ft_specifiers(*s, &count, args); // args signals that the next argument is a variadic one (Actually it is the next argument), but since I'm just giving an argument on a function I'm calling I don't need to specify the type
+		}
 		else
 			ft_print_char(*s, &count); // If I pass the value directly into other functions, any increment will only have a local scope and count will not be recognized. By passing a pointer, changes affect the original variable (because the memory adress, "the cell" is one.)
-		}
 		s++;
 	}
 	va_end(args);
